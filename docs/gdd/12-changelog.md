@@ -6,7 +6,36 @@
 
 ## 변경 이력
 
-### v4.0 (현재)
+### v5.0 (현재)
+**PixiJS 2D 횡스크롤 전환**
+
+#### 기술 스택 변경
+- Three.js 3D → **PixiJS 2D** 횡스크롤 엔진으로 전환
+- React Three Fiber → **@pixi/react** 바인딩으로 변경
+- npm → **pnpm** 패키지 매니저로 전환
+- useFrame → **useTick** 훅으로 변경
+- 3D 모델 (GLTF/GLB) → **스프라이트 시트 (PNG)** 로 변경
+
+#### 구조 변경
+- Scene.tsx → **GameStage.tsx** (2D 횡스크롤 스테이지)
+- **Background.tsx** 추가 (패럴랙스 배경)
+- **ScrollSystem.ts** 추가 (횡스크롤 카메라 시스템)
+- assets/models/ → **assets/sprites/** (스프라이트 시트)
+- assets/textures/ → **assets/backgrounds/** (패럴랙스 배경)
+
+#### 성능 최적화 변경
+- Instanced Mesh → **Sprite Sheet** (Draw call 최소화)
+- LOD → **ParticleContainer** (대량 스프라이트 최적화)
+- Frustum Culling → **Culling** (화면 밖 스프라이트 제외)
+- **Render Texture** 추가 (패럴랙스 배경 캐싱)
+
+#### 호환성 개선
+- WebGL 2.0 필수 → **WebGL 1.0 이상** (Canvas 2D 폴백 지원)
+- 모바일: 3D 팬/줌/회전 → **터치 드래그 횡스크롤**
+
+---
+
+### v4.0
 **Three.js 전환 & 보스 시스템**
 
 #### 기술 스택 변경
